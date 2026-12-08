@@ -19,9 +19,9 @@ uses
   // RTL
   System.TypInfo,
   // Android
-  Androidapi.Helpers, Androidapi.JNIBridge, Androidapi.JNI.JavaTypes,
+  Androidapi.Helpers, Androidapi.JNIBridge, Androidapi.JNI.JavaTypes, Androidapi.JNI.PlayServices.Tasks,
   // DW
-  DW.Androidapi.JNI.PlayCore, DW.Android.Helpers, DW.AppReview;
+  DW.Androidapi.JNI.PlayCore.Review, DW.Android.Helpers, DW.AppReview;
 
 type
   TPlatformAppReview = class(TInterfacedObject, IAppReview)
@@ -73,7 +73,7 @@ type
   end;
 
 const
-  cPlayCoreLibraryName = 'play-core-1.10.0.jar';
+  cPlayReviewLibraryName = 'review-2.0.2.jar';
 
 { TAppReview }
 
@@ -81,7 +81,7 @@ procedure TPlatformAppReview.RequestReview;
 var
   LTask: JTask;
 begin
-  if TAndroidHelperEx.HasClass(TypeInfo(JReviewManager), cPlayCoreLibraryName) then
+  if TAndroidHelperEx.HasClass(TypeInfo(JReviewManager), cPlayReviewLibraryName) then
   begin
     if FReviewManager = nil then
       FReviewManager := TJReviewManagerFactory.JavaClass.create(TAndroidHelper.Context);
