@@ -44,6 +44,10 @@ type
   /// </remarks>
   TOSDevice = record
   public
+    /// <summary>
+    ///   Checks whether a URL can be opened. Applicable to iOS ONLY
+    /// </summary>
+    class function CanOpenURL(const AURL: string): Boolean; static;
     class function CanWriteSettings: Boolean; static;
     /// <summary>
     ///   Turns the torch on/off, if available
@@ -177,6 +181,15 @@ uses
   {$ENDIF}
 
 { TOSDevice }
+
+class function TOSDevice.CanOpenURL(const AURL: string): Boolean;
+begin
+  {$IF Defined(IOS)}
+  Result := TPlatformOSDevice.CanOpenURL(AURL);
+  {$ELSE}
+  Result := True;
+  {$ENDIF}
+end;
 
 class function TOSDevice.CanWriteSettings: Boolean;
 begin

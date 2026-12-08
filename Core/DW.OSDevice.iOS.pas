@@ -25,6 +25,7 @@ type
     class function LockDevice(const ADevice: AVCaptureDevice): Boolean; static;
     class procedure OpenNSURL(const AURL: NSURL; const ACompletion: TOpenURLCompletionMethod); static;
   public
+    class function CanOpenURL(const AURL: string): Boolean; static;
     class function EnableTorch(const AEnable: Boolean): Boolean; static;
     class function GetCurrentLocaleInfo: TLocaleInfo; static;
     class function GetDeviceModel: string; static;
@@ -81,6 +82,11 @@ begin
   Result := ADevice.lockForConfiguration(@LError) and (LError = nil);
 end;
 {$ENDIF}
+
+class function TPlatformOSDevice.CanOpenURL(const AURL: string): Boolean;
+begin
+  Result := SharedApplication.canOpenURL(TNSURL.Wrap(TNSURL.OCClass.URLWithString(StrToNSStr(AURL))));
+end;
 
 class function TPlatformOSDevice.EnableTorch(const AEnable: Boolean): Boolean;
 var
